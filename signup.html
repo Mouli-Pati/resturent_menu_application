@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="signup.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html"
+            ><img
+              src="https://dynamic.design.com/preview/logodraft/fc64abe4-18ad-4fec-8dfb-4bc22ed1137d/image/large.png"
+              alt="shop-logo"
+              class="shop-logo"
+          /></a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="form-container">
+      <form class="login-form"  action="otpregister.html">
+        <h2>Let us know about you !</h2>
+        <div class="form-group">
+          <label for="username"><b>Full Name : </b></label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            placeholder="Enter> your name"
+          />
+          <label for="email-address"><b>Email Address : </b></label>
+          <input
+            type="email"
+            id="email-address"
+            name="email"
+            required
+            placeholder="Enter your Email Address"
+          />
+          <label for="mobile-number"><b>Mobile Number : </b></label>
+          <input
+            type="number"
+            id="mobile-number"
+            name="mobile-number"
+            required
+            placeholder="Enter your mobile number"
+          />
+        </div>
+
+        <button type="submit">Sign up</button>
+        <p>Already our customer?<a href="login.html"> Login</a></p>
+      </form>
+    </div>
+
+    <script>
+       const currentUser =
+            JSON.parse(localStorage.getItem("currentUser")) || null;
+          if (currentUser) {
+            window.location.href = "index.html";
+            
+          }
+      const usersArray =JSON.parse(localStorage.getItem("users"))|| []
+      const formValidation = document.querySelector("form");
+      formValidation.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("username")?.value.trim();
+        const email = document.getElementById("email-address")?.value.trim();
+        const mobile = document.getElementById("mobile-number")?.value.trim();
+        console.log(name, email, mobile);
+        if (!name || name.length <= 3) {
+          alert("name is invalid");
+          return;
+        }
+        if (!email || email.length <= 6) {
+          alert("email is invalid");
+          return;
+        }
+        if (!mobile || mobile.length !== 10) {
+          alert("mobile is invalid");
+          return;
+        }
+        usersArray.push({
+          name:name,
+          email:email,
+          mobile:mobile,
+          isValid:false
+        })
+        localStorage.setItem("users", JSON.stringify(usersArray));
+
+        window.location.href = `otpregister.html?mobile=${encodeURIComponent(mobile)}`;// Redirect to OTP registration page
+      });
+
+     // window.location.href = "otpregister.html"; // Redirect to OTP registration page
+      //   }
+    </script>
+  </body>
+</html>

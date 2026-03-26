@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="signup.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html">
+            <img
+              src="https://dynamic.design.com/preview/logodraft/fc64abe4-18ad-4fec-8dfb-4bc22ed1137d/image/large.png"
+              alt="shop-logo"
+              class="shop-logo"
+            />
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="form-container">
+      <form class="otp-form login-form">
+        <h2>OTP Verificartion</h2>
+        <p class="otp-instruction"
+          >Enter the 4-digit OTP sent to your registered mobile number.</p
+        >
+
+        <div class="otp-inputs">
+          <input
+            type="text"
+            class="otp-input"
+            pattern="[0-9]*"
+            inputmode="numeric"
+            maxlength="1"
+            required
+          />
+
+          <input
+            type="text"
+            class="otp-input"
+            pattern="[0-9]*"
+            inputmode="numeric"
+            maxlength="1"
+            required
+          />
+
+          <input
+            type="text"
+            class="otp-input"
+            pattern="[0-9]*"
+            inputmode="numeric"
+            maxlength="1"
+            required
+          />
+
+          <input
+            type="text"
+            class="otp-input"
+            pattern="[0-9]*"
+            inputmode="numeric"
+            maxlength="1"
+            required
+          />
+        </div>
+
+        <p class="resend-info"
+          >Didn't receive the OTP?
+          <a href="#" class="resend-link">Resend OTP</a></p
+        >
+
+        <button type="submit">Verify</button>
+      </form>
+    </div>
+
+    <script>
+
+const currentUser= JSON.parse(localStorage.getItem("currentUser")) || null;
+	if(currentUser){
+		window.location.href = "index.html";
+		
+	}
+      const otpInputs = document.querySelectorAll(".otp-input");
+
+      otpInputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+          if (input.value.length === 1 && index < otpInputs.length - 1) {
+            otpInputs[index + 1].focus();
+          }
+        });
+
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Backspace" && input.value === "" && index > 0) {
+            otpInputs[index - 1].focus();
+          }
+        });
+      });
+
+      // Step 1: Get mobile from query
+      const params = new URLSearchParams(window.location.search);
+      const mobile = params.get("mobile");
+
+      console.log("Mobile from URL:", mobile);
+
+      // Step 2: Load users
+      const usersArray = JSON.parse(localStorage.getItem("users")) || [];
+      const user = usersArray.find((user) => {
+        return user.mobile === mobile && user.isValid === false;
+      });
+
+      if (!user) {
+        alert("no user found to verify");
+        window.location.href = "signup.html";
+        
+      }
+      const verifyFormElement = document.querySelector("form");
+      verifyFormElement.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inputs = document.querySelectorAll(".otp-input");
+        let otp = "";
+        inputs.forEach((input) => {
+          otp += input.value;
+        });
+        if (otp.length !== 4) {
+          alert("otp is invalid");
+          return;
+        }
+        if (otp !== "1234") {
+          alert("wrong otp");
+          return;
+        }
+		user.isValid= true;
+		const userIndex = usersArray.findIndex((user)=>{
+			return user.mobile === mobile;
+		})
+		usersArray [userIndex]=user;
+		localStorage.setItem("users",JSON.stringify(usersArray));
+		window.location.href = "login.html";
+      });
+    </script>
+  </body>
+</html>

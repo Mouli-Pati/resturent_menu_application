@@ -1,0 +1,134 @@
+.shop-logo{
+    margin-right: 1em;
+    height: 80px;
+    width: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.order-section{
+    margin:50px auto;
+/* max-width: 800px; */
+text-align: center;
+background: #fff;
+padding: 20px 40px;
+border-radius: 10px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+}
+.order-title{
+    color:#333;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    border-bottom: 3px solid #e63946;
+    padding-bottom: 10px;
+}
+
+/* Table Styling */
+.order-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    overflow: hidden;
+
+}
+thead{
+    background: #e63946;
+    color:#fff;
+    text-transform: uppercase;
+
+}
+.order-table-head-cell{
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    letter-spacing: 1px;
+}
+
+/* Order cards container */
+.order-cards-container{
+    display: flex;
+    flex-direction: column;
+    /* flex-wrap: wrap; */
+    gap: 20px;
+    padding:10px;
+    /* margin-top: 20px; */
+}
+/* Order card (Landscape mode) */
+.order-card{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    gap:15px;
+    min-height:70px;
+    background: #fff;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* width: 100%; */
+}
+   
+.order-card :hover{
+    transform: scale(1.02);
+}
+/* order Number */
+.order-number{
+    font-size: 20px;
+    font-weight: bold;
+    color: #004aad;
+    flex:1;
+}
+/* order Details section */
+.order-details{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 2;
+    color:#555;
+}
+/* order details item */
+.order-details-item{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    gap:50px;
+    color:#555;
+}
+
+/* order status */
+.order-status{
+    padding: 5px 5px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-transform: uppercase;
+    text-align: center;
+    align-self: center;
+    justify-self: center;
+    color:#fff;
+    flex:1;
+}
+.status-delivered{
+    background-color: #27ae60;;
+}
+.status-in-transit{
+    background-color: #f39c12;
+}
+.status-pending{
+    background-color: #e74c3c;
+}
+.no-orders{
+    margin:20px;
+    text-transform: uppercase;
+    font-weight: bolder;
+}
+    

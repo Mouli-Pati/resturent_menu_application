@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="./style.css" />
+	<title>Restaurant Menu</title>
+</head>
+
+<body>
+	<!-- Header Sections -->
+	<header>
+		<!-- Nav bar -->
+		<nav>
+			<div class="nav-logo">
+				<a href="index.html">
+					<img src="https://dynamic.design.com/preview/logodraft/fc64abe4-18ad-4fec-8dfb-4bc22ed1137d/image/large.png"
+						alt=" Restaurant logo" />
+				</a>
+			</div>
+
+			<div class="nav-right">
+				<ul class="nav-links">
+					<li><a href="index.html">Home</a></li>
+					<li><a href="ourmenu.html">Our Menu</a></li>
+					<li><a href="#offers">Our Offers</a></li>
+					<li><a href="productdetails.html">Know Us More</a></li>
+					<li><a href="order.html">Your Order</a></li>
+					<li><a href="cart.html" class="header-cart">Cart (0)</a></li>
+				</ul>
+				<div class="login"><a href="login.html">Login</a>
+				</div>
+				<div class="login"><a href="signup.html">Signup</a>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<!-- Offer Section -->
+	<section id="offers" class="offer-section">
+		<button class="offercheckout-btn">
+			Checkout All Offers
+		</button>
+	</section>
+
+	<!-- Menu Section -->
+	<section id="menu" class="menu-section">
+		<h2>Our Menu</h2>
+
+		<!-- Best Sellers Section -->
+
+		<div class="menu-category" id="bestSellers">
+			<div class="category-header">
+				<h3>Best Sellers</h3>
+				<button class="view-all-btn"><a href="ourmenu.html">View All</a></button>
+			</div>
+			<div class="menu-items">
+				<!-- <div class="menu-card">
+
+					<img
+						src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Zm9vZHxlbnwwfHwwfHx8MA%3D%3D" />
+					<div class="menu-card-content">
+						<h4>Best Seller Item 1</h4>
+						<p>Description of the best seller item.</p>
+						<span>Price:<strike class="strike-price">$10.99</strike>$8.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://plus.unsplash.com/premium_photo-1675252369719-dd52bc69c3df?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Zm9vZHxlbnwwfHwwfHx8MA%3D%3D" />
+					<div class="menu-card-content">
+						<h4>Best Seller Item 2</h4>
+						<p>Description of the best seller item.</p>
+						<span>Price:<strike class="strike-price">$10.99</strike>$8.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Zm9vZHxlbnwwfHwwfHx8MA%3D%3D" />
+					<div class="menu-card-content">
+						<h4>Best Seller Item 3</h4>
+						<p>Description of the best seller item.</p>
+						<span>Price:<strike class="strike-price">$10.99</strike>$8.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div> -->
+
+			</div>
+		</div>
+
+
+		<!-- Trending Section -->
+
+		<div class="menu-category" id="trending">
+			<div class="category-header">
+				<h3>Trending</h3>
+				<button class="view-all-btn"><a href="ourmenu.html">View All</a></button>
+			</div>
+			<div class="menu-items">
+				<!-- <div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 1</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzZ8fGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDd8fGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1506084868230-bb9d95c24759?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nzh8fGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div> -->
+			</div>
+		</div>
+
+		<!-- Starters Section -->
+
+		<div class="menu-category" id="starter">
+			<div class="category-header">
+				<h3>Starters</h3>
+				<button class="view-all-btn"><a href="ourmenu.html">View All</a></button>
+			</div>
+			<div class="menu-items">
+				<!-- <div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2FmZXxlbnwwfHwwfHx8MA%3D%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 1</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1517434324-1db605ff03c7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8ZmFzdCUyMGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://media.istockphoto.com/id/1488783829/photo/full-frame-image-of-heap-of-deep-fried-battered-chilli-potato-french-fry-chips-side-dish.webp?a=1&b=1&s=612x612&w=0&k=20&c=VVHn7QCb5bqbjN0b1z3hU9oN5N7MN6_yW57xunSKjx8=" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://media.istockphoto.com/id/621849666/photo/baskets-of-onion-rings-curly-fries-and-cheese-sticks.webp?a=1&b=1&s=612x612&w=0&k=20&c=Mr9Dh-ogwRIfA9S04DCGUdf1H2OxI2GupLkHXdR_iow=" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div> -->
+			</div>
+		</div>
+
+		<!-- Baverage Section -->
+		<div class="menu-category" id="beverages">
+			<div class="category-header">
+				<h3>Beverages</h3>
+				<button class="view-all-btn"><a href="ourmenu.html">View All</a></button>
+			</div>
+			<div class="menu-items">
+				<!-- <div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2FmZXxlbnwwfHwwfHx8MA%3D%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 1</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1517434324-1db605ff03c7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8ZmFzdCUyMGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://media.istockphoto.com/id/1488783829/photo/full-frame-image-of-heap-of-deep-fried-battered-chilli-potato-french-fry-chips-side-dish.webp?a=1&b=1&s=612x612&w=0&k=20&c=VVHn7QCb5bqbjN0b1z3hU9oN5N7MN6_yW57xunSKjx8=" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://media.istockphoto.com/id/621849666/photo/baskets-of-onion-rings-curly-fries-and-cheese-sticks.webp?a=1&b=1&s=612x612&w=0&k=20&c=Mr9Dh-ogwRIfA9S04DCGUdf1H2OxI2GupLkHXdR_iow=" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div> -->
+			</div>
+		</div>
+		<!-- Main Courses -->
+		<div class="menu-category" id="main-course">
+			<div class="category-header">
+				<h3>Main Course</h3>
+				<button class="view-all-btn"><a href="ourmenu.html">View All</a></button>
+			</div>
+			<div class="menu-items">
+				<!-- <div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1564671165093-20688ff1fffa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bWVhbHxlbnwwfHwwfHx8MA%3D%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 1</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1600289031464-74d374b64991?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fG1lYWx8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1579619002916-88cd4c81a70c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDh8fG1lYWx8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1668665771959-b217076ddde3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTAwfHxtZWFsfGVufDB8fDB8fHww" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div> -->
+			</div>
+		</div>
+
+		<!-- Combo Section -->
+
+		<!-- <div class="menu-category" id="combos">
+			<div class="category-header">
+				<h3>Combos</h3>
+				<button class="view-all-btn"><a href="ourmenu.html">View All</a></button>
+			</div>
+			<div class="menu-items"> -->
+				<!-- <div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1485963631004-f2f00b1d6606?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTh8fGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 1</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://plus.unsplash.com/premium_photo-1673809798703-6082a015f931?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzN8fGZvb2R8ZW58MHx8MHx8fDA%3D" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1586511934875-5c5411eebf79?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTE5fHxmb29kfGVufDB8fDB8fHww" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+
+				<div class="menu-card">
+					<img
+						src="https://images.unsplash.com/photo-1717588874169-da2ba5ec3ec2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTY0fHxmb29kfGVufDB8fDB8fHww" />
+					<div class="menu-card-content">
+						<h4>Trending Item 2</h4>
+						<p>Description of the trending item.</p>
+						<span>Price:<strike class="strike-price">$12.99</strike>$10.99</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div> -->
+			<!-- </div>
+		</div>  -->
+	</section>
+
+	<!-- Footer	-->
+
+	<footer class="footer">
+		<div class="footer-content">
+			<!-- Logo Section -->
+			<div class="footer-section logo-section">
+				<img src="https://dynamic.design.com/preview/logodraft/fc64abe4-18ad-4fec-8dfb-4bc22ed1137d/image/large.png"
+					alt="Shop Logo" class="footer-logo" />
+			</div>
+
+			<!-- Quick Links Section -->
+			<div class="footer-section links-section">
+				<h3>Quick Links</h3>
+				<ul class="footer-links">
+					<li><a href="#menu">Our Menu</a></li>
+					<li><a href="#offers">Our Offers</a></li>
+					<li><a href="#about">Know What We Have Achieved</a></li>
+				</ul>
+			</div>
+
+			<!-- Social & Subscription Section  -->
+			<div class="footer-section social-subscribe">
+				<h3>Wanna Get Updated with Our Exciting Offers?</h3>
+				<div class="social-links">
+					<p>Follow us on:</p>
+					<a href="#" class="social-link">Instagram</a>
+					<a href="#" class="social-link">Facebook</a>
+					<a href="#" class="social-link">Twitter</a>
+				</div>
+				<br/>
+				<div>
+					<div class="subscribe-form">
+						<input type="email" placeholder="Subscribe for daily exciting offers" required />
+						<button type="button" class="subscribe-btn">Subscribe</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>
+				<a href="#items">Terms & Conditions |</a>
+				<a href="#privacy">Privacy Policy |</a>
+				<a href="#reserved">All Rightes Reserved |</a>
+			</p>
+		</div>
+	</footer>
+
+<script >
+	const currentUser= JSON.parse(localStorage.getItem("currentUser")) || null;
+	if(!currentUser){
+		window.location.href = "login.html";
+		
+	}
+	 function updateHeaderCart() {
+        let count = JSON.parse(localStorage.getItem("cart"))?.reduce((acc, item)=>{return acc + item.quantity}, 0) || 0;
+        document.querySelector(".header-cart").innerText = `Cart (${count})`;
+      }
+
+	  //data fetching from json
+
+	  //blank array for storing data
+ let foodItems=[];
+
+ async function fetchFoodItems() {
+  try {
+	const response = await fetch("fooditems.json");
+	if (!response.ok) {
+	  throw new Error("Network response was not ok");
+	}
+	foodItems = await response.json();
+	console.log(foodItems);
+	populateMenu(foodItems);
+  } catch (error) {
+	console.log("Error fetching food items:", error);
+  }
+}
+ 
+function populateMenu(foodItems){
+const categories={
+	'bestSellers':[],
+	'trending':[],
+	'starter':[],
+	'beverages':[],
+	'main-course':[],
+	// 'combos':[]
+}
+foodItems.forEach((item)=>{
+
+	//is this item a best seller?
+	if(item.best_seller === "yes"){
+		categories['bestSellers'].push(item);
+	}
+	//is this item trending?
+	if(item.trending === "yes"){
+		categories['trending'].push(item);
+	}
+	//put it in approperiate category
+ //main course will be -> main-course
+	let cat = item.category.toLowerCase().replace(" ","-");
+    if(categories[cat]){
+  categories[cat].push(item);
+}
+
+});
+console.log(categories)
+for(const category in categories){
+	const categoryContainer = document.getElementById(category);
+	console.log({categoryContainer,category});
+
+const innerHTML =shuffleOptions(categories[category]).slice(0,4)
+.map((item) => createMenuItem(item))
+.join("");
+
+
+
+const menuItemsContainer = categoryContainer.querySelector('.menu-items');
+menuItemsContainer.innerHTML = innerHTML;
+	
+}
+console.log(categories);
+}
+ function createMenuItem(item){
+const html= `
+<div class="menu-card">
+					<img
+						src="${item.imageurl}" />
+					<div class="menu-card-content">
+						<h4>${item.title}</h4>
+						<p>${item.description}</p>
+						<span>Price:<strike class="strike-price">$${item.actual_price}</strike>$${item.selling_price}</span>
+					</div>
+					<div class="add-to-cart-btn">
+						<button class="cta-button">Add to Cart</button>
+					</div>
+				</div>
+`;
+return html;
+}
+fetchFoodItems()
+
+// for randomness shuffle 
+function shuffleOptions(options) {
+  // for (let i = options.length - 1; i >= 0; i--) {
+    for (let i = 0; i<=options.length-1; i++){
+    const j = Math.floor(Math.random() * (i+1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return options;
+}
+document.addEventListener("DOMContentLoaded", function () {
+        updateHeaderCart();
+        // updateTotalPrice();
+        // renderCart();
+      });
+</script>
+</body>
+</html>
+

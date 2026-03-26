@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup Page</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="signup.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html">
+            <img
+              src="https://dynamic.design.com/preview/logodraft/fc64abe4-18ad-4fec-8dfb-4bc22ed1137d/image/large.png"
+              alt="shop-logo"
+              class="shop-logo"
+            />
+          </a>
+        </div>
+      </nav>
+    </header>
+    <div class="form-container">
+      <form class="login-form">
+        <h2>Welcome Back!</h2>
+        <div class="form-group">
+          <label for="username"><b>Mobile Number : </b></label>
+          <input
+            type="number"
+            id="mobile-number"
+            name="mobile-number"
+            required
+            placeholder="Enter your mobile number"
+          />
+        </div>
+
+        <button type="submit">Login</button>
+        <p>New to our resturant?<a href="signup.html">Sign up</a></p>
+
+        <script>
+          const currentUser =
+            JSON.parse(localStorage.getItem("currentUser")) || null;
+          if (currentUser) {
+            window.location.href = "index.html";
+            
+          }
+
+          document
+            .querySelector("form")
+            .addEventListener("submit", function (e) {
+              e.preventDefault();
+
+              const mobile = document
+                .getElementById("mobile-number")
+                .value.trim();
+              if (mobile.length !== 10) {
+                alert("Mobile number is invalid");
+                return;
+              }
+
+              const usersArray =
+                JSON.parse(localStorage.getItem("users")) || [];
+
+              // Step 1: Find user
+              const user = usersArray.find((u) => u.mobile === mobile);
+
+              // User not found
+              if (!user) {
+                alert("User not found");
+                return;
+              }
+
+              // Not verified
+              if (!user.isValid) {
+                alert("Please verify OTP first");
+                window.location.href = `otpregister.html?mobile=${encodeURIComponent(user.mobile)}`;
+                
+              }
+
+              // Login success
+              localStorage.setItem("currentUser", JSON.stringify(user));
+
+              alert("Login successful");
+
+              // Redirect to home
+              window.location.href = "index.html";
+            });
+
+          
+        </script>
+      </form>
+    </div>
+  </body>
+</html>

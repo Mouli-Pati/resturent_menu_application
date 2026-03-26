@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us Page</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="orderstyle.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <img
+            src="https://dynamic.design.com/preview/logodraft/fc64abe4-18ad-4fec-8dfb-4bc22ed1137d/image/large.png"
+            alt="shop-logo"
+            class="shop-logo"
+          />
+        </div>
+
+        <div class="nav-right">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ourmenu.html">Our Menu</a></li>
+            <li><a href="#offers">Our Offers</a></li>
+            <li><a href="productdetails.html">Know Us More</a></li>
+            <li><a href="order.html">Your Order</a></li>
+            <li><a href="cart.html"class="header-cart">Cart (0)</a></li>
+          </ul>
+          <div class="login"><a href="login.html">Login</a> </div>
+          <div class="login"><a href="signup.html">Signup</a> </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Order Section -->
+    <section class="order-section">
+      <h1 class="order-title">your order</h1>
+
+      <!-- Table -->
+      <table class="order-table">
+        <thead clas="order-table-head">
+          <tr>
+            <th class="order-table-head-cell">Order No.</th>
+            <th class="order-table-head-cell">Order details</th>
+
+            <th class="order-table-head-cell">Total Price</th>
+            <th class="order-table-head-cell">Status</th>
+          </tr>
+        </thead>
+        <tbody id="order-table-body">
+          <!-- If want to dynamically add table rows instead -->
+        </tbody>
+      </table>
+      <!-- Order Cards -->
+      <div id="order-cards" class="order-cards-container">
+        <!-- Order cards will be dynamically added here -->
+      </div>
+    </section>
+
+    <!-- Footer	-->
+
+    <footer class="footer">
+      <div class="footer-content">
+        <!-- Logo Section -->
+        <div class="footer-section logo-section">
+          <img
+            src="https://dynamic.design.com/preview/logodraft/fc64abe4-18ad-4fec-8dfb-4bc22ed1137d/image/large.png"
+            alt="Shop Logo"
+            class="footer-logo"
+          />
+        </div>
+
+        <!-- Quick Links Section -->
+        <div class="footer-section links-section">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#offers">Our Offers</a></li>
+            <li><a href="#about">Know What We Have Achieved</a></li>
+          </ul>
+        </div>
+
+        <!-- Social & Subscription Section  -->
+        <div class="footer-section social-subscribe">
+          <h3>Wanna Get Updated with Our Exciting Offers?</h3>
+          <div class="social-links">
+            <p>Follow us on:</p>
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Twitter</a>
+          </div>
+          <br />
+          <div>
+            <div class="subscribe-form">
+              <input
+                type="email"
+                placeholder="Subscribe for daily exciting offers"
+                required
+              />
+              <button type="button" class="subscribe-btn">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          <a href="#items">Terms & Conditions |</a>
+          <a href="#privacy">Privacy Policy |</a>
+          <a href="#reserved">All Rightes Reserved |</a>
+        </p>
+      </div>
+    </footer>
+
+    <script> 
+
+const currentUser= JSON.parse(localStorage.getItem("currentUser")) || null;
+	if(!currentUser){
+		window.location.href = "login.html";
+		
+	}
+      const orders = [
+        {
+          id: 1,
+          items: [
+            { name: "Pizza", quantity: 2 },
+            { name: "Garlic Bread", quantity: 1 },
+          ],
+          totalPrice: 25.99,
+          status: "Delivered",
+        },
+        {
+          id: 2,
+          items: [{ name: "Burger", quantity: 1 }],
+          totalPrice: 10.99,
+          status: "In Transit",
+        },
+        {
+          id: 3,
+          items: [
+            { name: "Salad", quantity: 3 },
+            { name: "Juice", quantity: 2 },
+          ],
+          totalPrice: 18.99,
+          status: "Pending",
+        },
+      ];
+
+      function createOrderCard(order) {
+        return `
+          <div class="order-card">
+            <div class="order-header">
+                <span class="order-number">Order #${order.id}</span>
+                </div>
+                <div class="order-details">
+                    ${order.items
+                      .map(
+                        (item) => `
+                     <div class="order-details-item">
+                      <span>${item.name}</span>
+                      <span>${item.quantity}</span>
+                  </div>`
+                      )
+                      .join("")}
+                </div>
+        <div class="order-total">Total: $${order.totalPrice}</div>
+         <span class="order-status status-${order.status.toLowerCase().replace(" ", "-")}">
+         ${order.status}
+         </span>
+         </div>
+         `;
+      }
+      
+      const orderCardsContainer = document.getElementById("order-cards");
+      if (orders.length > 0) {
+        orders.forEach((order) => {
+          const orderHtml = createOrderCard(order);
+          orderCardsContainer.innerHTML += orderHtml;
+        });
+      } else {
+        const noOrdersMessage = document.createElement("p");
+        noOrdersMessage.textContent = "No orders found.";
+        orderCardsContainer.appendChild(noOrdersMessage);
+      }
+
+      function updateHeaderCart() {
+        let count = JSON.parse(localStorage.getItem("cart"))?.reduce((acc, item)=>{return acc + item.quantity}, 0) || 0;
+        document.querySelector(".header-cart").innerText = `Cart (${count})`;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        updateHeaderCart();
+        updateTotalPrice();
+        renderCart();
+      });
+
+      //     let orderCardsEle = document.getElementById("order-cards");
+      //    orderCardsEle.innerHTML=orders.map((order)=>createOrder(order)).join("")
+      //    function createOrder(order){
+      //    return `
+      //     <div class="order-card">
+      //     <div class="order-header">
+      //     <span class="order-number">Order #${order.id}</span>
+      //     </div>
+      //     <div class="order-details">
+      //    ${
+      //    order.items.map((item)=>{
+      //    return `<div class="order-details-item">
+      //     <span>${item.name}</span>
+      //     <span>${item.quantity}</span>
+      //     </div>`
+      //     })
+      //    }
+      //     </div>
+      //     <div class="order-total">Total: $${order.totalPrice}</div>
+      //     <span class="order-status status-${order.status.toLowerCase().replace(" ","-")}">
+      //    ${order.status}
+      //     </span>
+      //     </div>
+      //     `
+      // }
+    </script>
+  </body>
+</html>
